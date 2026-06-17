@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Официальный билборд Даши</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─── */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f5f5f7;
+      color: #1d1d1f;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.15) 100%),
+        url('forsite1.jpg') center 35%/cover no-repeat;
+      padding: 100px 24px 80px;
+      text-align: center;
+      overflow: hidden;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background:
+        radial-gradient(circle at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 60%),
+        radial-gradient(circle at 70% 30%, rgba(255,255,255,0.05) 0%, transparent 50%);
+      animation: heroShift 20s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes heroShift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-30px, 20px); }
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background: linear-gradient(to top, #f5f5f7 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 100px;
+      padding: 6px 18px;
+      margin-bottom: 24px;
+      animation: fadeDown 0.8s ease-out;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: #ffffff;
+      margin-bottom: 16px;
+      animation: fadeDown 0.8s ease-out 0.1s both;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(135deg, #f0f0f0, #c0c0c0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      font-weight: 400;
+      color: rgba(255,255,255,0.75);
+      max-width: 600px;
+      margin: 0 auto 32px;
+      animation: fadeDown 0.8s ease-out 0.2s both;
+      text-shadow: 0 1px 12px rgba(0,0,0,0.2);
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scare-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      animation: fadeDown 0.8s ease-out 0.3s both;
+      transition: all 0.2s;
+    }
+
+    .scare-tag:hover {
+      background: rgba(255,255,255,0.12);
+      transform: scale(1.02);
+    }
+
+    .scare-tag .pulse {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6f9;
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.4; transform: scale(1); box-shadow: 0 0 0 0 rgba(102,255,153,0.4); }
+      50% { opacity: 1; transform: scale(1.3); box-shadow: 0 0 8px 2px rgba(102,255,153,0.2); }
+    }
+
+    /* ─── Parallax Evidence Strip ─── */
+    .evidence-strip {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 100%),
+        url('forsite2.jpg') center 40%/cover no-repeat fixed;
+      padding: 100px 24px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .evidence-strip::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, #f5f5f7 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .evidence-strip::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(to top, #f5f5f7 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .evidence-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #fff;
+    }
+
+    .evidence-content .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 100px;
+      padding: 5px 16px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .evidence-content h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.3);
+    }
+
+    .evidence-content .quote-block {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 400;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      max-width: 550px;
+      margin: 0 auto;
+      font-style: italic;
+    }
+
+    .evidence-content .quote-block strong {
+      color: rgba(255,255,255,0.95);
+      font-style: normal;
+    }
+
+    /* ─── Divider ─── */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: #d2d2d7;
+      border-radius: 2px;
+      margin: 0 auto;
+    }
+
+    .divider-light {
+      background: rgba(255,255,255,0.3);
+      margin: 20px auto;
+    }
+
+    /* ─── Sections ─── */
+    section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    /* ─── Cards Grid ─── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e8e8ed;
+      border-radius: 18px;
+      padding: 32px 24px;
+      transition: all 0.25s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+      border-color: #c7c7cc;
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1d1d1f;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: #6e6e73;
+      line-height: 1.5;
+    }
+
+    .card-warning {
+      border-left: 3px solid #a0a0a0;
+    }
+
+    /* ─── Gallery ─── */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      background: #ffffff;
+      border: 1px solid #e8e8ed;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+      border-color: #c7c7cc;
+    }
+
+    .gallery-item .img-wrap {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+      background: #f0f0f2;
+    }
+
+    .gallery-item .img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.03) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease, filter 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+      filter: saturate(1.05) contrast(1.02);
+    }
+
+    .gallery-caption {
+      padding: 18px 22px 20px;
+    }
+
+    .gallery-caption h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .gallery-caption p {
+      font-size: 0.82rem;
+      color: #6e6e73;
+    }
+
+    /* decorative corner tag on gallery images */
+    .img-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    /* ─── Fact / Quote Block ─── */
+    .highlight-box {
+      background: #ffffff;
+      border: 1px solid #e8e8ed;
+      border-radius: 18px;
+      padding: 40px 32px;
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    .highlight-box .quote {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #1d1d1f;
+      max-width: 600px;
+      margin: 0 auto 12px;
+    }
+
+    .highlight-box .attribution {
+      font-size: 0.85rem;
+      color: #86868b;
+    }
+
+    /* ─── Countdown ─── */
+    .countdown-wrapper {
+      text-align: center;
+      padding: 60px 24px;
+      background: #ffffff;
+      border-top: 1px solid #e8e8ed;
+      border-bottom: 1px solid #e8e8ed;
+    }
+
+    .countdown-wrapper .label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #86868b;
+      margin-bottom: 16px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .countdown-item .num {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #1d1d1f;
+      line-height: 1;
+    }
+
+    .countdown-item .lbl {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #86868b;
+      margin-top: 6px;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 0.8rem;
+      color: #86868b;
+    }
+
+    footer a {
+      color: #515154;
+      text-decoration: none;
+      border-bottom: 1px solid #d2d2d7;
+      transition: border-color 0.2s;
+    }
+
+    footer a:hover {
+      border-color: #515154;
+    }
+
+    /* ─── Всплывающие "страшилки" ─── */
+    .floating-scare {
+      position: fixed;
+      pointer-events: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(100,100,110,0.08);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      z-index: 0;
+      animation: floatAround 30s linear infinite;
+    }
+
+    @keyframes floatAround {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.08; }
+      90% { opacity: 0.08; }
+      100% { transform: translate(100px, -100px) rotate(20deg); opacity: 0; }
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 640px) {
+      .hero { padding: 80px 20px 60px; min-height: 70vh; }
+      section { padding: 40px 20px; }
+      .evidence-strip { padding: 70px 20px; }
+      .evidence-strip { background-attachment: scroll; }
+      .gallery-item .img-wrap { height: 220px; }
+      .countdown { gap: 20px; }
+      .countdown-item .num { font-size: 2.2rem; }
+    }
+
+    /* ─── Scroll Reveal ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Staggered reveal delays for gallery items */
+    .gallery-item:nth-child(1).reveal { transition-delay: 0s; }
+    .gallery-item:nth-child(2).reveal { transition-delay: 0.15s; }
+  </style>
+</head>
+<body>
+
+  <!-- Фоновые "страшилки" -->
+  <div class="floating-scare" style="top:15%;left:5%;">ЧИЩАТЬ</div>
+  <div class="floating-scare" style="top:45%;left:85%;animation-delay:-8s;">ЛОШАДЬ</div>
+  <div class="floating-scare" style="top:75%;left:20%;animation-delay:-16s;">ЧИЩАТЬ</div>
+  <div class="floating-scare" style="top:25%;left:60%;animation-delay:-5s;">ЛОШАДЬ</div>
+  <div class="floating-scare" style="top:60%;left:50%;animation-delay:-22s;">ЧИЩАТЬ</div>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="badge">⚠️ Официальное предупреждение</div>
+      <h1>
+        Внимание, <span class="accent">Даша</span>!
+      </h1>
+      <p>
+        Этот билборд зафиксировал твоё присутствие в зоне особого внимания.
+        Рекомендуем ознакомиться с правилами безопасности.
+      </p>
+      <div class="scare-tag">
+        <span class="pulse"></span>
+        Статус: под наблюдением · Система <strong>ЧИЩАТЬ</strong> активирована
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════ PARALLAX EVIDENCE STRIP ═══════════ -->
+  <div class="evidence-strip">
+    <div class="evidence-content reveal">
+      <div class="badge">🔍 Фото с камер наблюдения</div>
+      <h2>Объект зафиксирован</h2>
+      <div class="divider divider-light"></div>
+      <p class="quote-block">
+        «Она не знает, что мы следим. Думает, что просто гуляет.
+        Но <strong>система ЧИЩАТЬ</strong> видит всё. Даже когда она просто
+        смотрит по сторонам — мы уже анализируем.»
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══════════ CARD: ОБВИНЕНИЯ ═══════════ -->
+  <section>
+    <h2 class="section-title reveal">📋 Что нам известно о тебе</h2>
+    <div class="cards">
+      <div class="card card-warning reveal">
+        <div class="card-icon">🐴</div>
+        <h3>Связь с лошадью</h3>
+        <p>Поступают сигналы, что ты как-то связана с лошадью. Доказательства
+        накапливаются. Лошадь — это серьёзно, Даша.</p>
+      </div>
+      <div class="card card-warning reveal">
+        <div class="card-icon">🧹</div>
+        <h3>Режим «ЧИЩАТЬ»</h3>
+        <p>Территория будет чищена. Система <strong>ЧИЩАТЬ</strong> не делает
+        исключений. Всё будет вычищено до блеска. Готова ли ты?</p>
+      </div>
+      <div class="card card-warning reveal">
+        <div class="card-icon">📡</div>
+        <h3>24/7 Мониторинг</h3>
+        <p>Специальные алгоритмы следят за каждым твоим шагом. Мы знаем,
+        когда ты чистишь зубы. Мы знаем, когда ты рядом с лошадью.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ IMAGES ═══════════ -->
+  <section>
+    <h2 class="section-title reveal">🖼️ Фотоматериалы с места событий</h2>
+    <div class="gallery">
+      <div class="gallery-item reveal">
+        <div class="img-wrap">
+          <img src="forsite1.jpg" alt="Даша в зоне поражения" />
+          <span class="img-tag">📸 Фото 1</span>
+        </div>
+        <div class="gallery-caption">
+          <h4>Даша в зоне поражения</h4>
+          <p>Объект застигнут врасплох. Выражение морды — подозрительное. Рекомендуется усилить наблюдение.</p>
+        </div>
+      </div>
+      <div class="gallery-item reveal">
+        <div class="img-wrap">
+          <img src="forsite2.jpg" alt="Лошадь в деле" />
+          <span class="img-tag">📸 Фото 2</span>
+        </div>
+        <div class="gallery-caption">
+          <h4>Подозрительный элемент на местности</h4>
+          <p>Замечено перемещение цели в зоне особого контроля. Внешность крайне подозрительная. ЧИЩАТЬ немедленно.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ЦИТАТА ═══════════ -->
+  <section>
+    <div class="highlight-box reveal">
+      <div class="quote">
+        «ЧИЩАТЬ надо, Даша. ЧИЩАТЬ. И лошадь тоже ЧИЩАТЬ.
+        Ты поняла? ЧИЩАТЬ.»
+      </div>
+      <div class="attribution">— Великий Совет Чистящих Лошадей, 2025</div>
+    </div>
+  </section>
+
+  <!-- ═══════════ COUNTDOWN / ТАЙМЕР ═══════════ -->
+  <div class="countdown-wrapper">
+    <p class="label">⏳ Время на сборы почти истекло</p>
+    <div class="countdown">
+      <div class="countdown-item"><span class="num" id="days">--</span><span class="lbl">дней</span></div>
+      <div class="countdown-item"><span class="num" id="hours">--</span><span class="lbl">часов</span></div>
+      <div class="countdown-item"><span class="num" id="minutes">--</span><span class="lbl">минут</span></div>
+      <div class="countdown-item"><span class="num" id="seconds">--</span><span class="lbl">секунд</span></div>
+    </div>
+    <p style="margin-top: 20px;font-size:0.85rem;color:#86868b;">
+      до прибытия &laquo;Отряда ЧИЩАТЬ&raquo;
+    </p>
+  </div>
+
+  <!-- ═══════════ ДОПОЛНИТЕЛЬНЫЕ ПРАВИЛА ═══════════ -->
+  <section>
+    <h2 class="section-title reveal">⚠️ Обязательные предписания</h2>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="card-icon">①</div>
+        <h3>Чищать</h3>
+        <p>Чищать всё. Чищать всегда. Чищать везде. Запомни это слово — оно
+        теперь твоё второе имя.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">②</div>
+        <h3>Уважать лошадь</h3>
+        <p>Лошадь — священное животное. Если ты увидишь лошадь — поклонись.
+        Если лошадь заговорит — слушай.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">③</div>
+        <h3>Не сопротивляться</h3>
+        <p>ЧИЩАТЬ неизбежно. Чем быстрее ты примешь это, тем безболезненнее
+        пройдёт процесс.</p>
+      </div>
+      <div class="card reveal" style="grid-column: 1 / -1;">
+        <div class="card-icon">④</div>
+        <h3>Главное правило</h3>
+        <p><strong>ЧИЩАТЬ ЛОШАДЬ. ЛОШАДЬ ЧИЩАТЬ.</strong> Эти два слова —
+        твоя мантра на ближайшее время. Повторяй каждое утро перед зеркалом.
+        И не забывай улыбаться.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer>
+    <p>© 2025 Департамент Чистоты и Лошадиных Дел</p>
+    <p style="margin-top:6px;">
+      Все права защищены. Любая лошадь, замеченная в нечищенном состоянии,
+      будет привлечена к ответственности.
+    </p>
+    <p style="margin-top:12px;">
+      <a href="#" onclick="openModal(); return false;">Нажми для срочной связи с Отделом ЧИЩАТЬ</a>
+    </p>
+  </footer>
+
+  <!-- ═══════════ MODAL ═══════════ -->
+  <div id="modalOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);backdrop-filter:blur(8px);z-index:999;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:20px;padding:40px 32px;max-width:420px;margin:20px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,0.15);">
+      <div style="font-size:3rem;margin-bottom:12px;">🐴🧹</div>
+      <h3 style="font-size:1.2rem;margin-bottom:8px;">Отдел ЧИЩАТЬ принял вызов</h3>
+      <p style="color:#6e6e73;font-size:0.9rem;margin-bottom:24px;">
+        Твой запрос передан лошадям. Ожидаемое время реакции — от 2 секунд
+        до бесконечности. ЧИЩАТЬ уже в пути.
+      </p>
+      <button onclick="closeModal()"
+              style="background:#1d1d1f;color:#fff;border:none;border-radius:40px;padding:10px 28px;font-size:0.9rem;font-weight:600;cursor:pointer;transition:opacity 0.2s;">
+        Я всё поняла. ЧИЩАТЬ.
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ─── Scroll reveal ───
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ─── Countdown timer (7 дней от текущего момента) ───
+    const deadline = new Date();
+    deadline.setDate(deadline.getDate() + 7);
+    deadline.setHours(0, 0, 0, 0);
+
+    function updateTimer() {
+      const now = new Date();
+      const diff = deadline - now;
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // ─── Modal ───
+    function openModal() {
+      document.getElementById('modalOverlay').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').style.display = 'none';
+    }
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+  </script>
+
+</body>
+</html>
